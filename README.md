@@ -1,3 +1,4 @@
+
 # Smart Pharmacy Inventory & Drug Traceability System
 
 Full-stack demo for the Git & Docker technical assignment.
@@ -33,3 +34,5 @@ main <- release
 main <- hotfix
 develop <- feature/*
 develop <- release/*
+# smart-pharmacy-inventory
+
