@@ -36,3 +36,4 @@ develop <- feature/*
 develop <- release/*
 # smart-pharmacy-inventory
 
+Updated by Divya on 23-08-2026
