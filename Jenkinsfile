@@ -12,20 +12,20 @@ pipeline {
         stage('Build') {
             steps {
                 echo 'Building Smart Pharmacy application...'
-                bat 'docker compose build'
+                sh 'docker compose build'
             }
         }
 
         stage('Run Containers') {
             steps {
                 echo 'Starting Smart Pharmacy containers...'
-                bat 'docker compose up -d'
+                sh 'docker compose up -d'
             }
         }
 
         stage('Check Containers') {
             steps {
-                bat 'docker compose ps'
+                sh 'docker compose ps'
             }
         }
     }
