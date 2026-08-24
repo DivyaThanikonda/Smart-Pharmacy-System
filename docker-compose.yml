@@ -1,7 +1,6 @@
 services:
   db:
     image: postgres:16-alpine
-    container_name: smart-pharmacy-db
     restart: unless-stopped
     environment:
       POSTGRES_DB: pharmacy
@@ -19,8 +18,8 @@ services:
       - pharmacy-net
 
   backend:
-    build: ./backend
-    container_name: smart-pharmacy-backend
+    build:
+      context: ./backend
     restart: unless-stopped
     environment:
       PORT: 5000
@@ -35,8 +34,8 @@ services:
       - pharmacy-net
 
   frontend:
-    build: ./frontend
-    container_name: smart-pharmacy-frontend
+    build:
+      context: ./frontend
     restart: unless-stopped
     environment:
       VITE_API_URL: http://localhost:5000/api
@@ -44,6 +43,7 @@ services:
       - backend
     ports:
       - "5173:5173"
+    command: npm run dev -- --host 0.0.0.0
     networks:
       - pharmacy-net
 
